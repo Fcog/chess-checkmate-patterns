@@ -10,6 +10,15 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'french-rubinstein-queen-trap',
+    title: 'French Defence: the 8.Bg5 queen trap',
+    description:
+      'In the Rubinstein French, 5...Qxf6 and 7...cxd4 look natural, but 8.Bg5 leaves the queen ' +
+      'on f6 with no safe square. See why every escape fails and how Black avoids it.',
+    date: '2026-12-10',
+    category: 'Opening traps',
+  },
+  {
     slug: 'modern-defence-nd7-trap',
     title: 'Modern Defence: the 4...Nd7 trap',
     description:

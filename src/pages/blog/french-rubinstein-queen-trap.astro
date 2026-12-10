@@ -1,0 +1,120 @@
+---
+import { LineViewer } from '../../components/react/LineViewer';
+import Page from '../../layouts/Page.astro';
+import { formatDate, postBySlug } from '../../lib/posts';
+import { site } from '../../lib/site';
+
+const post = postBySlug('french-rubinstein-queen-trap');
+const path = `/blog/${post.slug}`;
+
+const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+// After 1.e4 e6 2.Nc3 d5 3.Nf3 dxe4 4.Nxe4 Nf6 5.Nxf6+ Qxf6 6.d4 c5 7.Bd3 cxd4 8.Bg5, Black to play.
+const TRAP = 'rnb1kb1r/pp3ppp/4pq2/6B1/3p4/3B1N2/PPP2PPP/R2QK2R b KQkq - 1 8';
+---
+
+<Page
+  title={`${post.title} | ${site.name}`}
+  description={post.description}
+  path={path}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    url: new URL(path, Astro.site).href,
+    inLanguage: 'en',
+    author: { '@type': 'Person', name: site.operator },
+    publisher: { '@type': 'Organization', name: site.name, url: Astro.site?.href },
+  }}
+>
+  <p class="breadcrumb"><a href="/blog">Blog</a> · {post.category}</p>
+  <h1>{post.title}</h1>
+  <p class="meta">{formatDate(post.date)}</p>
+
+  <p>
+    In the Rubinstein Variation of the French Defence, Black answers 1.e4 e6 2.Nc3 d5 with
+    3...dxe4, giving up the centre for quick, easy development. After 4.Nxe4 Nf6 5.Nxf6+ Black can
+    recapture with the queen, and 5...Qxf6 looks like the most natural move on the board: a piece
+    comes out, and the queen eyes d4 and b2.
+  </p>
+  <p>
+    Then 6.d4 c5 7.Bd3 cxd4 continues in the same spirit — Black strikes at the centre and wins a
+    pawn. But the queen on f6 has quietly run out of room, and White has one bishop move that
+    takes it.
+  </p>
+
+  <LineViewer
+    client:visible
+    fen={START}
+    moves={['e4', 'e6', 'Nc3', 'd5', 'Nf3', 'dxe4', 'Nxe4', 'Nf6', 'Nxf6+', 'Qxf6', 'd4', 'c5', 'Bd3', 'cxd4', 'Bg5']}
+    label="The opening: 1.e4 e6 2.Nc3 d5 3.Nf3 dxe4 4.Nxe4 Nf6 5.Nxf6+ Qxf6 6.d4 c5 7.Bd3 cxd4 8.Bg5"
+  />
+
+  <h2>The trap: 8.Bg5!</h2>
+  <p>
+    The bishop attacks the queen, and it is guarded by the knight on f3, so 8...Qxg5 just gives the
+    queen away for a bishop. Every retreat is covered too:
+  </p>
+  <ul>
+    <li>
+      <strong>d8, e7, h6 and f4</strong> — all on the bishop’s own diagonals. Once the queen
+      leaves f6, the g5 bishop sees straight through to d8.
+    </li>
+    <li><strong>f5 and g6</strong> — covered by the other bishop on d3.</li>
+    <li><strong>e5</strong> — it gives check, but 9.Nxe5 takes it.</li>
+    <li><strong>f3</strong> — 8...Qxf3 9.Qxf3 wins the queen for a knight.</li>
+  </ul>
+  <p>
+    Black’s own pieces block the rest: the bishop on f8, the pawns on e6 and g7, and the pawn that
+    just landed on d4. The queen is trapped in the middle of the board.
+  </p>
+
+  <h3>8...Qd8 — the bishop sees through</h3>
+  <p>
+    Going home looks safest, but the queen walks onto the same diagonal: 9.Bxd8 Kxd8, and White is a
+    queen for a bishop up.
+  </p>
+  <LineViewer
+    client:visible
+    fen={TRAP}
+    moves={['Qd8', 'Bxd8', 'Kxd8']}
+    label="Variation 8...Qd8 9.Bxd8 Kxd8"
+  />
+
+  <h3>8...Qe5+ — check isn’t enough</h3>
+  <p>
+    A check buys no time when the checking piece can simply be taken: 9.Nxe5.
+  </p>
+  <LineViewer
+    client:visible
+    fen={TRAP}
+    moves={['Qe5+', 'Nxe5']}
+    label="Variation 8...Qe5+ 9.Nxe5"
+  />
+
+  <h3>8...Qxg5 — cutting the losses</h3>
+  <p>
+    Black’s best practical try is to take the bishop: 9.Nxg5. Black gets a bishop for the queen,
+    and that is still a lost position.
+  </p>
+  <LineViewer
+    client:visible
+    fen={TRAP}
+    moves={['Qxg5', 'Nxg5']}
+    label="Variation 8...Qxg5 9.Nxg5"
+  />
+
+  <h2>How to avoid it</h2>
+  <p>
+    The pawn on d4 isn’t poisoned — the problem is the queen on f6. After 7.Bd3 both of White’s
+    bishops are ready to box it in, so Black has to deal with Bg5 before grabbing the pawn. 7...h6
+    takes the g5 square away (8.Bg5? hxg5), and a quiet retreat such as 7...Qd8 or 7...Qe7 gives
+    the queen room to breathe. As a rule: when your queen comes out early, count her escape squares
+    before every pawn grab.
+  </p>
+  <p>
+    A trapped queen is just one way to win material. Learn the <a href="/tactics">tactical motifs</a>,
+    then test yourself in <a href="/tactics/practice">practice</a>.
+  </p>
+</Page>
