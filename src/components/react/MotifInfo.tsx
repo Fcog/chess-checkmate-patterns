@@ -1,6 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 import { formatLine } from '../../lib/helpers';
-import { motifPath, motifsOf, taskLabel, type Motif } from '../../lib/motifs';
+import { motifPath, taskLabel, type Motif } from '../../lib/motifs';
 import { site } from '../../lib/site';
 import { topicById } from '../../lib/topics';
 import { LineViewer } from './LineViewer';
@@ -16,11 +16,6 @@ export type Props = {
 
 export function MotifInfo({ motif, played, feedback, showHint, isDone }: Props) {
   const task = taskLabel(motif);
-  const list = motifsOf(motif.topic);
-  const index = list.findIndex((m) => m.id === motif.id);
-  const prev = list[(index - 1 + list.length) % list.length];
-  const next = list[(index + 1) % list.length];
-  const related = list.filter((m) => m.group === motif.group && m.id !== motif.id);
   return (
     <aside className="info">
       <h1>{motif.name}</h1>
@@ -56,30 +51,6 @@ export function MotifInfo({ motif, played, feedback, showHint, isDone }: Props) 
             ))}
           </section>
         ))}
-
-        {related.length > 0 && (
-          <>
-            <h2>More {motif.group.toLowerCase()}</h2>
-            <ul className="link-list">
-              {related.map((m) => (
-                <li key={m.id}>
-                  <a href={motifPath(m)}>{m.name}</a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-
-        {list.length > 1 && (
-          <nav className="pager" aria-label="Motif navigation">
-            <a href={motifPath(prev)} rel="prev">
-              ← {prev.name}
-            </a>
-            <a href={motifPath(next)} rel="next">
-              {next.name} →
-            </a>
-          </nav>
-        )}
       </div>
     </aside>
   );

@@ -544,10 +544,6 @@ main {
   color: var(--text);
 }
 
-.about .pager {
-  margin-top: 20px;
-}
-
 .feedback {
   margin: 0;
   font-size: 14px;
@@ -718,13 +714,6 @@ a {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.pager {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 32px;
 }
 
 .page-text h3 {
@@ -916,6 +905,15 @@ a {
   main > .board,
   main > .empty-state {
     max-width: min(100%, calc(100svh - var(--board-chrome)));
+  }
+
+  /* The menu spans both rows so that a tall one can't push the card away from the board. */
+  .layout.stacked > .menu {
+    grid-row: 1 / span 2;
+  }
+
+  .layout.stacked > .info {
+    grid-column: 2;
   }
 
   /* Card grids aren't reading text: let them add columns as the window widens. */

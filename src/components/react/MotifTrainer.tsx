@@ -51,7 +51,8 @@ export function MotifTrainer({ topic, motifId }: Props) {
         }}
       />
 
-      <div className="layout">
+      {/* Attack write-ups are long, so they read below the board instead of beside it. */}
+      <div className={topic === 'attacks' ? 'layout stacked' : 'layout'}>
         <MenuPanel open={menuOpen} onClose={() => setMenuOpen(false)}>
           <MotifList topic={topic} activeId={motif.id} solved={solved} />
         </MenuPanel>
