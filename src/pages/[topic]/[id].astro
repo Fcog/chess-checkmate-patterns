@@ -1,6 +1,5 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import MotifArticle from '../../components/MotifArticle.astro';
 import { MotifTrainer } from '../../components/react/MotifTrainer';
 import Base from '../../layouts/Base.astro';
 import { motifPath, motifs, taskLabel } from '../../lib/motifs';
@@ -48,5 +47,4 @@ const description = `${motif.intro} Solve it on an interactive board (${taskLabe
     motifId={motif.id}
     transition:persist="motif-trainer"
   />
-  <MotifArticle motif={motif} />
 </Base>

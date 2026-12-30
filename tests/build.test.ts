@@ -51,7 +51,8 @@ describe.skipIf(!existsSync(new URL('../dist', import.meta.url)))('built site', 
   });
 
   it.each(motifs)('renders the text for $name into its page', (pattern) => {
-    const html = read(`${motifPath(pattern).slice(1)}/index.html`);
+    // The text is rendered by React, which writes apostrophes as &#x27; rather than &#39;.
+    const html = read(`${motifPath(pattern).slice(1)}/index.html`).replaceAll('&#x27;', '&#39;');
     const escape = (s: string) => s.replaceAll("'", '&#39;').replaceAll('"', '&quot;');
     expect(html).toContain(`<h1>${escape(pattern.name)}</h1>`);
     expect(html).toContain(escape(pattern.intro));

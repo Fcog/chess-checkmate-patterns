@@ -42,14 +42,11 @@ import { practicePath, topics } from '../lib/topics';
           return (
             <li>
               <h2>
-                <a href={topic.path}>{topic.name}</a>{' '}
-                <span class="badge">{list.length}</span>
+                <a href={topic.path}>{topic.name}</a>
               </h2>
               <p class="modes topic-actions">
                 <a class="mode" href={topic.path}>Learn</a>
-                <a class="mode" href={practicePath(topic.id)}>
-                  Practice ({exercises.filter((ex) => ex.topic === topic.id).length})
-                </a>
+                <a class="mode" href={practicePath(topic.id)}>Practice</a>
               </p>
               <p>{topic.intro}</p>
               <ul class="link-list">

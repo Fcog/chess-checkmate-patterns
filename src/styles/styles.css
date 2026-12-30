@@ -505,10 +505,47 @@ main {
   background: var(--panel);
 }
 
+.info h1,
 .info h2 {
   margin: 0 0 8px;
   font-size: 16px;
   font-weight: 600;
+}
+
+/* Learn pages: the motif's name, category and write-up live in the sidebar. */
+.info h1 {
+  margin-bottom: 2px;
+  font-size: 22px;
+}
+
+.info .meta {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.about {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about p {
+  margin: 0 0 12px;
+}
+
+.about h2 {
+  margin: 20px 0 8px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.about .pager {
+  margin-top: 20px;
 }
 
 .feedback {
@@ -748,7 +785,8 @@ a {
 }
 
 /* Caption above a line viewer in an article. */
-.page-text .example-caption {
+.page-text .example-caption,
+.about .example-caption {
   margin: 20px 0 -12px;
   font-weight: 600;
   font-size: 14px;
@@ -790,7 +828,8 @@ a {
   cursor: default;
 }
 
-.page-text .viewer-moves {
+.page-text .viewer-moves,
+.about .viewer-moves {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 4px;
