@@ -45,6 +45,6 @@ export function puzzleTask(exercise: Exercise): PuzzleTask {
     sideName,
     task: `${sideName} to play and ${action}`,
     heading: `Chess puzzle: ${sideName} to play and ${action}`,
-    question: 'Can you find the winning line?',
+    question: goal.kind === 'draw' ? 'Can you save the game?' : 'Can you find the winning line?',
   };
 }

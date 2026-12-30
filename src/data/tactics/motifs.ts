@@ -4,7 +4,16 @@ import type { MotifData } from '../../lib/motifs';
  * Tactical motifs, grouped by how they work. Demos are stored with White to play. Demos
  * marked with a Lichess id come from the Lichess puzzle database (CC0).
  */
-export const groups = ['Double attacks', 'Line tactics', 'Discoveries', 'Removing defenders', 'Timing'];
+export const groups = [
+  'Double attacks',
+  'Line tactics',
+  'Discoveries',
+  'Removing defenders',
+  'Trapped pieces',
+  'Timing',
+  'Promotion',
+  'Saving the draw',
+];
 
 export const motifs: MotifData[] = [
   // ---------- Double attacks ----------
@@ -53,6 +62,32 @@ export const motifs: MotifData[] = [
       'opens the line to the queen behind it. Skewers are strongest with a check, so the ' +
       'front piece has no choice.',
     hint: 'The king and the queen share a light diagonal. Check the king along it.',
+  },
+  {
+    id: 'clearance',
+    name: 'Clearance',
+    group: 'Line tactics',
+    intro:
+      'Sometimes your own piece is in the way. Clearance moves it off a square, file, rank or diagonal, preferably with a threat, so that another of your pieces can use it.',
+    // Lichess puzzle KEn6z
+    fen: 'r4r2/1b1n1pbk/p2p2pp/2p5/2P1qPP1/3R1N2/P1B1Q3/2BR2K1 w - - 0 27',
+    solution: ['Ng5+', 'hxg5', 'Rh3+', 'Kg8', 'Bxe4'],
+    idea:
+      'The d3 rook would love to reach h3, but the f3 knight is in the way. 1.Ng5+ clears the third rank with check, and after 1...hxg5 2.Rh3+ the king is driven back and 3.Bxe4 collects the queen. Ask which of your own pieces is blocking the move you want to play.',
+    hint: 'Your d3 rook wants to reach h3. What is in the way?',
+  },
+  {
+    id: 'x-ray',
+    name: 'X-ray',
+    group: 'Line tactics',
+    intro:
+      'A rook, bishop or queen can act through another piece on its line. Once that piece moves or captures, the one behind it is already there, so a square that looks defended may not be.',
+    // Lichess puzzle aiiJL
+    fen: '2r3k1/5pp1/p2Qp2p/8/8/q1rR3P/2P2PP1/5RK1 w - - 0 24',
+    solution: ['Qxa3', 'Rxa3', 'Rxa3'],
+    idea:
+      'The black queen on a3 looks safely defended by the c3 rook. But White’s d3 rook looks through c3: after 1.Qxa3 Rxa3 2.Rxa3 White comes out ahead. Count the pieces that stand behind other pieces, too.',
+    hint: 'Your d3 rook can see further than it seems.',
   },
   // ---------- Discoveries ----------
   {
@@ -144,6 +179,46 @@ export const motifs: MotifData[] = [
       'f6 rook to recapture, and with both guards gone the f3 rook takes on f8 with check.',
     hint: 'Count the guards of the f8 rook, then trade one of them off.',
   },
+  {
+    id: 'overloading',
+    name: 'Overloading',
+    group: 'Removing defenders',
+    intro:
+      'A defender with two jobs can often do only one of them. Make it do the first job, and whatever it was also guarding is left alone.',
+    // Lichess puzzle 3WseA
+    fen: '3qr1k1/5pp1/1p5p/p1bb4/P5N1/1P3Q1P/6PK/2B1R3 w - - 0 30',
+    solution: ['Rxe8+', 'Qxe8', 'Qxd5'],
+    idea:
+      'The black queen guards both the e8 rook and the d5 bishop. After 1.Rxe8+ the queen has to take back, which pulls it away from d5, and 2.Qxd5 wins the bishop. Look for a piece that is guarding two things at once.',
+    hint: 'Which black piece is guarding two things?',
+  },
+  {
+    id: 'interference',
+    name: 'Interference',
+    group: 'Removing defenders',
+    intro:
+      'Instead of capturing or chasing a defender, put a piece in its way. Once the line between the defender and its target is cut, the target is unprotected.',
+    // Lichess puzzle sPPTC
+    fen: '6k1/2Br1ppp/p7/1p6/8/1PRn1P1P/P5P1/6K1 w - - 3 32',
+    solution: ['Bd6', 'f6', 'Rxd3'],
+    idea:
+      'The d3 knight is defended only along the d-file, by the d7 rook. 1.Bd6 steps in between and attacks the knight’s protection at its root: the rook can no longer see d3, and the knight falls. Check which lines your opponent’s defence runs along.',
+    hint: 'The d7 rook guards the d3 knight. Can you get between them?',
+  },
+  // ---------- Trapped pieces ----------
+  {
+    id: 'trapped-piece',
+    name: 'Trapped piece',
+    group: 'Trapped pieces',
+    intro:
+      'A piece with no safe square can be won simply by attacking it. Queens that grab pawns, and pieces that stray deep into enemy territory, are the usual victims.',
+    // Lichess puzzle cMP2Z
+    fen: 'r1b1r1k1/1p1n1pbp/2pp2p1/p2Pp3/2P1P3/P1NB1NP1/1q4PP/R2Q1R1K w - - 0 15',
+    solution: ['Na4', 'Qxa1', 'Qxa1'],
+    idea:
+      'The black queen has taken on b2 and has no good way back. 1.Na4 attacks it, and the best it can do is give itself up for a rook. Before attacking a piece, check every square it could go to.',
+    hint: 'The queen on b2 is short of squares.',
+  },
   // ---------- Timing ----------
   {
     id: 'zwischenzug',
@@ -162,5 +237,47 @@ export const motifs: MotifData[] = [
       'the queen, and the pawn takes it a move later. Before you recapture, look for a check, a ' +
       'capture or a threat that you can play first.',
     hint: 'Black has just taken on c3. Before you take back, see what your rook can do with check.',
+  },
+  {
+    id: 'desperado',
+    name: 'Desperado',
+    group: 'Timing',
+    intro:
+      'A piece that is going to be lost anyway should sell itself as dearly as possible. Before it goes, let it capture something, ideally with check.',
+    // Lichess puzzle 8Q7zl
+    fen: 'r1b2rk1/1ppp1p1p/1pn4p/5NqQ/2BP4/8/PP3PPP/R4RK1 w - - 4 16',
+    solution: ['Nxh6+', 'Qxh6', 'Qxh6'],
+    idea:
+      'The f5 knight is attacked and cannot be saved. Rather than lose it for nothing, 1.Nxh6+ takes a pawn with check, and when the queen recaptures, 2.Qxh6 wins the queen. A doomed piece is still a weapon.',
+    hint: 'Your f5 knight is in trouble. What can it take with it?',
+  },
+  // ---------- Promotion ----------
+  {
+    id: 'underpromotion',
+    name: 'Underpromotion',
+    group: 'Promotion',
+    intro:
+      'A pawn reaching the last rank does not have to become a queen. A knight can give a check or a fork that a queen cannot.',
+    // Lichess puzzle RhjAM
+    fen: '5K2/2q1P3/5kp1/7p/8/6PP/8/8 w - - 0 58',
+    solution: ['e8=N+', 'Kf5', 'Nxc7'],
+    idea:
+      'A new queen would not give check here. 1.e8=N+ does, and it attacks the black queen at the same time, so 2.Nxc7 follows. Before you promote, ask what each piece would do on that square.',
+    hint: 'A queen is not the only choice. What would a knight attack from e8?',
+  },
+  // ---------- Saving the draw ----------
+  {
+    id: 'perpetual-check',
+    name: 'Perpetual check',
+    group: 'Saving the draw',
+    goal: { kind: 'draw', label: 'Save the draw', done: 'Perpetual check: the game is drawn. Well done.' },
+    intro:
+      'When you are behind, a king that cannot escape your checks saves the game: if the same position keeps coming back, it is a draw.',
+    // Lichess puzzle Sao69
+    fen: 'r1bq1r2/ppp3k1/7n/4p1pB/4Q2p/3P3P/PPP3PN/R3b2K w - - 0 21',
+    solution: ['Qg6+', 'Kh8', 'Qxh6+', 'Kg8', 'Qg6+', 'Kh8', 'Qh6+'],
+    idea:
+      'White is well behind in material, but the black king has no shelter. The queen checks from g6 and h6 again and again, and Black can never step out of them, so the game is drawn. When you are losing, look for checks before you give up.',
+    hint: 'You are far behind. Can the black king ever get away from your queen?',
   },
 ];

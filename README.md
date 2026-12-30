@@ -5,7 +5,7 @@ Live at **[chess-patterns.com](https://www.chess-patterns.com)**.
 An interactive trainer for the chess patterns strong players recognise at a glance. Each topic has a **Learn** section (one motif at a time, with explanations) and a **Practice** section (blind puzzles that hide which motif you're looking at):
 
 - **Checkmates** (`/checkmates`): 39 classic mating patterns — Anastasia's, Arabian, Boden's, back-rank, Epaulette and more.
-- **Tactics** (`/tactics`): forks, pins, skewers, discovered and double checks, deflection, decoy, removing the guard and zwischenzug.
+- **Tactics** (`/tactics`): forks, pins, skewers, discovered and double checks, deflection, decoy, removing the guard, overloading, interference, clearance, x-ray, trapped pieces, zwischenzug, desperado, underpromotion and perpetual check.
 - **Attacks** (`/attacks`): the Greek gift sacrifice (Bxh7+) and its h-pawn version, the double bishop sacrifice, the Bxh6 sacrifice and the sacrifice on f7 — the set-up, when each works and when it fails, the main defences, and "Sound or not?" quiz positions.
 
 ---

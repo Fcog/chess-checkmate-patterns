@@ -12,6 +12,14 @@ export const practiceIds: string[] = [
   'decoy',
   'removing-the-guard',
   'zwischenzug',
+  'overloading',
+  'interference',
+  'clearance',
+  'x-ray',
+  'trapped-piece',
+  'desperado',
+  'underpromotion',
+  'perpetual-check',
 ];
 
 /**
@@ -508,5 +516,389 @@ export const exercises: ExerciseData[] = [
     fen: '7k/1Rr1q2p/p1Q2pp1/P1N5/2pP4/2P3P1/5P1P/6K1 b - - 0 32',
     solution: ['Qe1+', 'Kg2', 'Rxc6'],
     hint: 'Your c7 rook shields your queen from White’s rook. Before it takes on c6, move the queen with check.',
+  },
+  {
+    // Lichess puzzle 96YLO
+    id: 'overloading-1',
+    motifId: 'overloading',
+    fen: '4k3/2QR3r/b3pp1p/1p4p1/8/1q4P1/5P1P/3R2K1 b - - 0 35',
+    solution: ['Qxd1+', 'Rxd1', 'Rxc7'],
+    hint: 'White’s d7 rook guards the queen on c7. Make it do another job.',
+  },
+  {
+    // Lichess puzzle 6MuDt
+    id: 'overloading-2',
+    motifId: 'overloading',
+    fen: '2k5/pppr3r/6p1/6P1/2R2BP1/PP1q2Q1/K4P2/8 w - - 0 35',
+    solution: ['Rxc7+', 'Rxc7', 'Qxd3'],
+    hint: 'The d7 rook guards both c7 and the black queen.',
+  },
+  {
+    // Lichess puzzle 5KeKR
+    id: 'overloading-3',
+    motifId: 'overloading',
+    fen: '2r1r1k1/p1p2ppp/1p1b3q/5R2/8/2P2N2/PP1Q1PPP/5RK1 b - - 6 19',
+    solution: ['Bxh2+', 'Nxh2', 'Qxd2'],
+    hint: 'The f3 knight is guarding two squares you would like to use.',
+  },
+  {
+    // Lichess puzzle 4Q2Mj
+    id: 'overloading-4',
+    motifId: 'overloading',
+    fen: 'r4rk1/3n1ppp/1bb1pq2/1B1p4/3P4/4PN2/2PN1PPP/RQ3RK1 b - - 0 15',
+    solution: ['Rxa1', 'Qxa1', 'Bxb5'],
+    hint: 'White’s queen guards both the a1 rook and the b5 bishop.',
+  },
+  {
+    // Lichess puzzle 7ZAYg
+    id: 'overloading-5',
+    motifId: 'overloading',
+    fen: 'r4rk1/1p1qnppp/p2b1n2/3P4/4BP2/7Q/PP1B2P1/2R1R2K w - - 3 21',
+    solution: ['Bxh7+', 'Nxh7', 'Qxd7'],
+    hint: 'The f6 knight guards both h7 and d7.',
+  },
+  {
+    // Lichess puzzle B3TcN
+    id: 'overloading-6',
+    motifId: 'overloading',
+    fen: '4r1k1/ppqn1p1p/2pb1pp1/8/3P1Bb1/2P2N2/PPBQ1PPP/4R1K1 b - - 1 18',
+    solution: ['Rxe1+', 'Qxe1', 'Bxf4'],
+    hint: 'White’s queen has to guard both e1 and f4.',
+  },
+  {
+    // Lichess puzzle RmtLY
+    id: 'interference-1',
+    motifId: 'interference',
+    fen: 'r3kb1r/pp2pppp/1q3n2/3Pnb2/3N4/1BN2P2/PP4PP/R1BQK2R b KQkq - 4 11',
+    solution: ['Nd3+', 'Ke2', 'Qxd4'],
+    hint: 'White’s queen guards d4 along the d-file. A check can block it.',
+  },
+  {
+    // Lichess puzzle 5KBiP
+    id: 'interference-2',
+    motifId: 'interference',
+    fen: 'r1b2rk1/ppp2ppp/8/2b3q1/2pBR3/2P5/PP3PPP/RN1Q2K1 w - - 1 12',
+    solution: ['Re5', 'Qd8', 'Rxc5'],
+    hint: 'The g5 queen guards the c5 bishop along the fifth rank.',
+  },
+  {
+    // Lichess puzzle GFBW5
+    id: 'interference-3',
+    motifId: 'interference',
+    fen: 'r1b3k1/pp5p/2p1prp1/3q4/3P4/2PB2Q1/PP3P1P/R3R1K1 b - - 3 23',
+    solution: ['Rf3', 'Qg4', 'Rxd3'],
+    hint: 'White’s queen guards d3 along the third rank.',
+  },
+  {
+    // Lichess puzzle Btdnv
+    id: 'interference-4',
+    motifId: 'interference',
+    fen: 'r2q2k1/pp2b1pp/4p1r1/3pB2Q/2p5/2P1P2P/PP3PP1/R4RK1 b - - 3 18',
+    solution: ['Rg5', 'Qe2', 'Rxe5'],
+    hint: 'The h5 queen protects the e5 bishop along the rank.',
+  },
+  {
+    // Lichess puzzle 807ML
+    id: 'interference-5',
+    motifId: 'interference',
+    fen: '3rr1k1/3b1ppp/3q1b2/1p2p3/1n6/1P2BN2/3N1PPP/2RQR1K1 w - - 0 27',
+    solution: ['Bc5', 'Qb8', 'Bxb4'],
+    hint: 'The d6 queen guards the b4 knight along a diagonal.',
+  },
+  {
+    // Lichess puzzle qJeS5
+    id: 'interference-6',
+    motifId: 'interference',
+    fen: 'r1bq1rk1/pp3pbp/3B2p1/2p4n/2B1P3/2N2P2/PPP3PP/R2Q1RK1 b - - 0 12',
+    solution: ['Bd4+', 'Kh1', 'Qxd6'],
+    hint: 'A bishop check can also cut the d-file.',
+  },
+  {
+    // Lichess puzzle otfKR
+    id: 'clearance-1',
+    motifId: 'clearance',
+    fen: 'r3k2r/1ppq1pp1/p2b1n2/4N2p/8/1P1P2P1/PB2PPKP/R2Q1R2 b kq - 0 16',
+    solution: ['Bxe5', 'Bxe5', 'Qd5+', 'e4', 'Qxe5'],
+    hint: 'Your queen would like to use the d-file.',
+  },
+  {
+    // Lichess puzzle Ra8ds
+    id: 'clearance-2',
+    motifId: 'clearance',
+    fen: 'r3k1nr/ppp1qppp/3pb3/b7/2BQP3/B1P5/P4PPP/RN3RK1 w kq - 2 11',
+    solution: ['Bxe6', 'fxe6', 'Qa4+', 'Qd7', 'Qxa5'],
+    hint: 'White’s queen wants to reach a4. Move the bishop, and make it count.',
+  },
+  {
+    // Lichess puzzle A0nsM
+    id: 'clearance-3',
+    motifId: 'clearance',
+    fen: '2r2r2/4ppkp/pq1p2p1/1p1P4/1P2PP2/n5PP/4R1BK/2RQ4 w - - 0 25',
+    solution: ['Rxc8', 'Rxc8', 'Qa1+', 'Kg8', 'Qxa3'],
+    hint: 'Your queen wants the first rank to itself.',
+  },
+  {
+    // Lichess puzzle k5aS5
+    id: 'clearance-4',
+    motifId: 'clearance',
+    fen: 'q4rk1/3R1p2/4pPp1/2p2n1p/1pP2Q1P/1P4P1/rB2RP2/6K1 b - - 0 32',
+    solution: ['Rxb2', 'Rxb2', 'Qa1+', 'Kg2', 'Qxb2'],
+    hint: 'Your queen in the corner is blocked by your own rook.',
+  },
+  {
+    // Lichess puzzle o0CgQ
+    id: 'clearance-5',
+    motifId: 'clearance',
+    fen: '8/q1p1nppk/5n1p/2b1N3/4P3/1pPP1QNP/rB3PP1/1R4K1 b - - 0 26',
+    solution: ['Rxb2', 'Rxb2', 'Qa1+', 'Kh2', 'Qxb2'],
+    hint: 'Open the a-file for your queen.',
+  },
+  {
+    // Lichess puzzle LMiF0
+    id: 'clearance-6',
+    motifId: 'clearance',
+    fen: '3r4/2R3p1/5pk1/4p1p1/p1B1P1P1/P3K1P1/5P2/1n6 w - - 6 39',
+    solution: ['Bf7+', 'Kh7', 'Rc1', 'g6', 'Rxb1'],
+    hint: 'Your c7 rook wants to travel down the c-file.',
+  },
+  {
+    // Lichess puzzle 9gvPD
+    id: 'x-ray-1',
+    motifId: 'x-ray',
+    fen: '2r4k/6p1/7p/p6q/8/3P2P1/1PrRQ2P/1K1R4 b - - 3 36',
+    solution: ['Qxe2', 'Rxe2', 'Rxe2'],
+    hint: 'Your c2 rook looks through the piece on d2.',
+  },
+  {
+    // Lichess puzzle N2Yzp
+    id: 'x-ray-2',
+    motifId: 'x-ray',
+    fen: '6k1/1r1rbp2/2R1p2p/2B3p1/1R1P4/4P1P1/5PKP/8 b - - 4 29',
+    solution: ['Rxb4', 'Bxb4', 'Bxb4'],
+    hint: 'Count your bishop on e7: it looks through c5.',
+  },
+  {
+    // Lichess puzzle 5PtUu
+    id: 'x-ray-3',
+    motifId: 'x-ray',
+    fen: '4r3/3b3k/7p/1p1PQ3/1Np1R2q/2P5/PP4P1/6K1 b - - 6 48',
+    solution: ['Qxe4', 'Qxe4+', 'Rxe4'],
+    hint: 'Your e8 rook stands behind White’s queen.',
+  },
+  {
+    // Lichess puzzle 5tmAg
+    id: 'x-ray-4',
+    motifId: 'x-ray',
+    fen: 'r5k1/p3Qp2/1p3q2/2p2rp1/8/P1P5/1P4P1/4RRK1 w - - 0 26',
+    solution: ['Qxf6', 'Rxf6', 'Rxf6'],
+    hint: 'Your f1 rook looks straight through the rook on f5.',
+  },
+  {
+    // Lichess puzzle fzcR9
+    id: 'x-ray-5',
+    motifId: 'x-ray',
+    fen: '3r2k1/7p/6p1/1q1rRp2/2QP1P2/2B3P1/5K2/8 w - - 10 45',
+    solution: ['Qxb5', 'Rxb5', 'Rxb5'],
+    hint: 'Your e5 rook sees through the rook on d5.',
+  },
+  {
+    // Lichess puzzle 1kJK0
+    id: 'x-ray-6',
+    motifId: 'x-ray',
+    fen: '8/2p1Q2p/p5pk/1p4q1/2nP3b/P7/1PP5/1K5R w - - 7 37',
+    solution: ['Rxh4+', 'Qxh4', 'Qxh4+'],
+    hint: 'Your queen looks through Black’s queen towards h4.',
+  },
+  {
+    // Lichess puzzle kHWOH
+    id: 'trapped-piece-1',
+    motifId: 'trapped-piece',
+    fen: 'q3r2k/2pQ2bp/p2p2p1/1p3n2/3P1P2/2P4P/PP1B2P1/R4RK1 b - - 5 20',
+    solution: ['Re7', 'Qxe7', 'Nxe7'],
+    hint: 'White’s queen on d7 has very few squares. Attack it.',
+  },
+  {
+    // Lichess puzzle 6KQc6
+    id: 'trapped-piece-2',
+    motifId: 'trapped-piece',
+    fen: 'r6r/1Qpkn1pq/p2p1p1p/8/4P3/3PB1R1/PPP3PP/5RK1 b - - 0 20',
+    solution: ['Rhb8', 'Qxa8', 'Rxa8'],
+    hint: 'The queen on b7 has gone too far.',
+  },
+  {
+    // Lichess puzzle 9UmlI
+    id: 'trapped-piece-3',
+    motifId: 'trapped-piece',
+    fen: 'rnQ2b1r/p1p1kppp/2q5/4p3/8/8/PP1P1PPP/RNB1R1K1 b - - 4 12',
+    solution: ['Nd7', 'Qxa8', 'Qxa8'],
+    hint: 'Shut the door behind the queen on b8.',
+  },
+  {
+    // Lichess puzzle JqGpn
+    id: 'trapped-piece-4',
+    motifId: 'trapped-piece',
+    fen: 'r3k2r/1p2nppp/p1n1p3/3pP3/8/Q4N2/1P2BPPP/1qB2RK1 w kq - 2 15',
+    solution: ['Bd3', 'Qxd3', 'Qxd3'],
+    hint: 'The queen on b1 cannot get out.',
+  },
+  {
+    // Lichess puzzle 2Ohkb
+    id: 'trapped-piece-5',
+    motifId: 'trapped-piece',
+    fen: 'r3kb1r/2pb1ppp/p1pp1n2/8/8/3PNQP1/PPP4q/RNB1KR2 w Qkq - 2 13',
+    solution: ['Rh1', 'Qxh1+', 'Qxh1'],
+    hint: 'The queen on h2 has no way back.',
+  },
+  {
+    // Lichess puzzle I5Xv7
+    id: 'trapped-piece-6',
+    motifId: 'trapped-piece',
+    fen: '8/pp2kp2/2pp4/P3p3/1P1PP1Rr/2PN1P1q/4K2b/3B3R w - - 3 38',
+    solution: ['Nf2', 'Rxg4', 'Nxh3'],
+    hint: 'Look at how few squares the h3 queen has.',
+  },
+  {
+    // Lichess puzzle 47sue
+    id: 'desperado-1',
+    motifId: 'desperado',
+    fen: 'rnbqkb1r/pp3ppp/2ppp3/4P1B1/3P3n/3B1N2/PPP2PPP/RN1QK2R b KQkq - 2 7',
+    solution: ['Nxf3+', 'Qxf3', 'Qxg5'],
+    hint: 'Your h4 knight is attacked. Sell it well.',
+  },
+  {
+    // Lichess puzzle 7kXsr
+    id: 'desperado-2',
+    motifId: 'desperado',
+    fen: 'r1b4r/1p2kpp1/p2Np3/3pPn1p/3q1Q2/8/PP3PPP/R3KB1R w KQ - 0 16',
+    solution: ['Nxf5+', 'exf5', 'Qxd4'],
+    hint: 'The d6 knight is lost. What can it do first?',
+  },
+  {
+    // Lichess puzzle 5pi2H
+    id: 'desperado-3',
+    motifId: 'desperado',
+    fen: 'r3brk1/6pn/4p1Bp/pp1pP3/2pP3q/P1P5/2PB1RPP/R1Q3K1 w - - 0 24',
+    solution: ['Bxh7+', 'Kxh7', 'Rxf8'],
+    hint: 'Your g6 bishop is attacked. Let it take something with check.',
+  },
+  {
+    // Lichess puzzle 3J3z9
+    id: 'desperado-4',
+    motifId: 'desperado',
+    fen: '6k1/5pp1/5r2/p1p2rRp/1pP2n2/1P2B1KP/P4P2/1R6 w - - 0 33',
+    solution: ['Rxf5', 'Rxf5', 'Bxf4'],
+    hint: 'Your g5 rook is attacked. Use it before you lose it.',
+  },
+  {
+    // Lichess puzzle 1HxA6
+    id: 'desperado-5',
+    motifId: 'desperado',
+    fen: '6r1/1pk5/p2p4/3Ppb2/2Pn4/1PK2P2/P2R2P1/6R1 b - - 0 38',
+    solution: ['Nxf3', 'gxf3', 'Rxg1'],
+    hint: 'Your d4 knight is attacked by the king. Take something first.',
+  },
+  {
+    // Lichess puzzle 1q4El
+    id: 'desperado-6',
+    motifId: 'desperado',
+    fen: 'r5k1/p6p/6p1/2N5/2p5/4nN1P/PRP1rRP1/6K1 b - - 4 23',
+    solution: ['Rxf2', 'Kxf2', 'Nd1+', 'Ke2', 'Nxb2'],
+    hint: 'Your e2 rook is under attack. Give it up for the most you can.',
+  },
+  {
+    // Lichess puzzle TSrBE
+    id: 'underpromotion-1',
+    motifId: 'underpromotion',
+    fen: '4K3/5P1q/4k3/3pB3/3P4/2P5/8/8 w - - 3 62',
+    solution: ['f8=N+', 'Kf5', 'Nxh7'],
+    hint: 'Which new piece would give check and attack the queen?',
+  },
+  {
+    // Lichess puzzle ptSNM
+    id: 'underpromotion-2',
+    motifId: 'underpromotion',
+    fen: '7k/3q4/2r1pP1p/7P/8/8/pQ6/K7 w - - 0 41',
+    solution: ['f7+', 'Kh7', 'f8=N+', 'Kg8', 'Nxd7'],
+    hint: 'Push with check first, then think about what to promote to.',
+  },
+  {
+    // Lichess puzzle p1Nld
+    id: 'underpromotion-3',
+    motifId: 'underpromotion',
+    fen: '8/p2P2k1/7p/6q1/8/3Q2P1/P3p1KP/8 b - - 1 45',
+    solution: ['e1=N+', 'Kf1', 'Nxd3'],
+    hint: 'A knight on e1 would hit two pieces.',
+  },
+  {
+    // Lichess puzzle bpwcB
+    id: 'underpromotion-4',
+    motifId: 'underpromotion',
+    fen: '3R4/6pk/1p5p/1P1B4/2Pq1p2/3np1P1/2Q4P/6K1 b - - 6 40',
+    solution: ['e2+', 'Kg2', 'e1=N+', 'Kf1', 'Nxc2'],
+    hint: 'Two checks in a row, the second from a brand new piece.',
+  },
+  {
+    // Lichess puzzle slN7p
+    id: 'underpromotion-5',
+    motifId: 'underpromotion',
+    fen: '3rr3/p2P1pkp/1pB2p2/1Pb1n3/5P2/8/P5PP/3R3K w - - 0 29',
+    solution: ['dxe8=N+', 'Rxe8', 'Bxe8'],
+    hint: 'Capture on the last rank, and choose your piece with care.',
+  },
+  {
+    // Lichess puzzle ALBny
+    id: 'underpromotion-6',
+    motifId: 'underpromotion',
+    fen: '5R2/1B6/6p1/2Q1p1k1/8/7P/5pPK/4q3 b - - 1 44',
+    solution: ['Qg1+', 'Kg3', 'f1=N+', 'Rxf1', 'Qxc5'],
+    hint: 'Check with the queen first, then promote.',
+  },
+  {
+    // Lichess puzzle DTb5C
+    id: 'perpetual-check-1',
+    motifId: 'perpetual-check',
+    fen: '6k1/p5p1/2Q2p1p/q4b2/3R3N/P5P1/1PP4P/4N1K1 b - - 0 34',
+    solution: ['Qxe1+', 'Kg2', 'Qe2+', 'Kh1', 'Qe1+', 'Kg2', 'Qe2+'],
+    hint: 'Take with check, then keep checking.',
+  },
+  {
+    // Lichess puzzle 5On7j
+    id: 'perpetual-check-2',
+    motifId: 'perpetual-check',
+    fen: '5rk1/4bp2/p3pnpQ/2p1B3/r7/3P1q1P/1PP2P1K/1R4R1 w - - 0 26',
+    solution: ['Rxg6+', 'fxg6', 'Qxg6+', 'Kh8', 'Qh6+', 'Kg8', 'Qg6+'],
+    hint: 'Give up the rook to strip the king of its cover.',
+  },
+  {
+    // Lichess puzzle EOv4j
+    id: 'perpetual-check-3',
+    motifId: 'perpetual-check',
+    fen: '8/1p4rk/1p6/4QR1p/5p1q/5P2/PPP3P1/5RK1 b - - 0 31',
+    solution: ['Rxg2+', 'Kxg2', 'Qg3+', 'Kh1', 'Qh4+', 'Kg2', 'Qg3+'],
+    hint: 'A rook sacrifice on g2 opens the king.',
+  },
+  {
+    // Lichess puzzle ZK71B
+    id: 'perpetual-check-4',
+    motifId: 'perpetual-check',
+    fen: '2r2r2/5pkp/p4n2/1pqp4/4pQ2/2P4P/PP3PP1/1K1R3R w - - 0 25',
+    solution: ['Qg5+', 'Kh8', 'Qxf6+', 'Kg8', 'Qg5+', 'Kh8', 'Qf6+'],
+    hint: 'Your queen can check from g5 and f6.',
+  },
+  {
+    // Lichess puzzle xGJct
+    id: 'perpetual-check-5',
+    motifId: 'perpetual-check',
+    fen: '6rk/1n2r3/p2p1p1p/1pp1pP1Q/1P2P3/2PPP2P/P7/2K5 w - - 0 29',
+    solution: ['Qxh6+', 'Rh7', 'Qxf6+', 'Rgg7', 'Qf8+', 'Rg8', 'Qf6+'],
+    hint: 'Black has two extra rooks, but the king is boxed in.',
+  },
+  {
+    // Lichess puzzle oZuCM
+    id: 'perpetual-check-6',
+    motifId: 'perpetual-check',
+    fen: '5rk1/p5p1/1p2p3/3pN3/P2P2Rp/2PQ3P/6PK/4qr2 w - - 1 31',
+    solution: ['Rxg7+', 'Kh8', 'Rh7+', 'Kg8', 'Rg7+'],
+    hint: 'Start on g7 and do not let the king rest.',
   },
 ];

@@ -11,6 +11,7 @@ const caption = {
   line: 'How the tactic works',
   attack: 'How the attack works',
   quiz: 'How the pattern works',
+  draw: 'How the draw is saved',
 } as const;
 const noop = () => {};
 const FIRST_MOVE_DELAY = 700;

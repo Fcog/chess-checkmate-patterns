@@ -47,6 +47,50 @@ function inCheck(fen: string, color: 'w' | 'b'): boolean {
   return new Chess(parts.join(' ')).inCheck();
 }
 
+/** A position for repetition purposes: pieces, side to move, castling and en passant. */
+function positionKey(chess: Chess): string {
+  return chess.fen().split(' ').slice(0, 4).join(' ');
+}
+
+/** How many further checks to look ahead for a repetition. */
+const PERPETUAL_DEPTH = 4;
+
+/** Does the check `san` lead to a repetition against every defence? */
+function keepsChecking(chess: Chess, san: string, seen: Set<string>, left: number): boolean {
+  chess.move(san);
+  let holds = false;
+  if (chess.inCheck() && !chess.isCheckmate()) {
+    const key = positionKey(chess);
+    if (seen.has(key)) {
+      holds = true;
+    } else if (left > 0) {
+      seen.add(key);
+      holds = chess.moves().every((reply) => {
+        chess.move(reply);
+        const found = chess
+          .moves()
+          .some((next) => next.includes('+') && keepsChecking(chess, next, seen, left - 1));
+        chess.undo();
+        return found;
+      });
+      seen.delete(key);
+    }
+  }
+  chess.undo();
+  return holds;
+}
+
+/** A perpetual must start from a lost position and have only one first move that holds. */
+function expectSoundPerpetual(puzzle: { fen: string; solution: string[] }) {
+  const chess = new Chess(puzzle.fen);
+  const hero = chess.turn() === 'w' ? 1 : -1;
+  expect(hero * balance(chess), 'material down').toBeLessThanOrEqual(-WIN);
+  const holding = chess
+    .moves()
+    .filter((san) => san.includes('+') && keepsChecking(chess, san, new Set(), PERPETUAL_DEPTH));
+  expect(holding, 'checks that hold the draw').toEqual([puzzle.solution[0]]);
+}
+
 const VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 /** Material of White minus Black. */
@@ -74,6 +118,19 @@ function expectGoalReached(puzzle: { fen: string; goal: Motif['goal'] }, line: s
   const end = playLine(puzzle.fen, line);
   if (puzzle.goal.kind === 'mate') {
     expect(end.isCheckmate()).toBe(true);
+  } else if (puzzle.goal.kind === 'draw') {
+    // Every move of the player is a check, and the final position has been on the board before.
+    const replay = new Chess(puzzle.fen);
+    const seen: string[] = [];
+    line.forEach((san, ply) => {
+      replay.move(san);
+      if (ply % 2 === 0) {
+        expect(replay.inCheck(), `ply ${ply} gives check`).toBe(true);
+        seen.push(positionKey(replay));
+      }
+    });
+    expect(end.isCheckmate()).toBe(false);
+    expect(seen.slice(0, -1), 'ends on a repeated position').toContain(seen.at(-1));
   } else if (puzzle.goal.kind === 'attack') {
     // An attack is checked with an engine when written (see src/data/attacks); here it
     // must at least start with a check or a capture (Bxh6 is not a check) and not fizzle
@@ -107,7 +164,7 @@ function expectForcedReplies(fen: string, line: string[]) {
 /** A tactic must win at least a minor piece, net. */
 const WIN = 3;
 /** The material search takes a few seconds on a full middlegame board. */
-const SEARCH_TIMEOUT = 30_000;
+const SEARCH_TIMEOUT = 90_000;
 
 /**
  * Checks a "win material" line with the material search, against every defence rather than
@@ -245,6 +302,12 @@ describe.each(motifs.map((m): [string, Motif] => [m.name, m]))('%s', (_name, mot
     SEARCH_TIMEOUT,
   );
 
+  it.runIf(motif.goal.kind === 'draw')(
+    'holds the draw by perpetual check',
+    () => expectSoundPerpetual(motif),
+    SEARCH_TIMEOUT,
+  );
+
   it.runIf(motif.goal.kind === 'mate')('has exactly one move that forces the mate', () => {
     // Uniqueness is what lets the app tell the player their move was wrong.
     expect(forcingMoves(motif.fen, movesToFind(motif))).toEqual([motif.solution[0]]);
@@ -297,6 +360,12 @@ describe.each(exercises.map((ex): [string, Exercise] => [ex.id, ex]))('exercise 
   it.runIf(ex.goal.kind === 'line')(
     'wins material against every defence',
     () => expectSoundTactic(ex),
+    SEARCH_TIMEOUT,
+  );
+
+  it.runIf(ex.goal.kind === 'draw')(
+    'holds the draw by perpetual check',
+    () => expectSoundPerpetual(ex),
     SEARCH_TIMEOUT,
   );
 });

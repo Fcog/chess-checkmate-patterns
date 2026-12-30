@@ -9,13 +9,14 @@ export type TopicId = 'checkmates' | 'tactics' | 'attacks';
  * stored line). `line`: play the stored line to its end, e.g. a fork that wins material.
  * `attack`: the same in the app, but the line is a king attack that need not win material
  * on the board (the tests check it differently). `quiz`: no moves to find; the player
- * answers whether the sacrifice works, then sees the stored line.
+ * answers whether the sacrifice works, then sees the stored line. `draw`: played like `line`,
+ * but the line saves a lost game by perpetual check.
  */
 export type Goal =
   | { kind: 'mate' }
   | { kind: 'quiz' }
   | {
-      kind: 'line' | 'attack';
+      kind: 'line' | 'attack' | 'draw';
       /** Task in a few words, e.g. "Win material". */
       label: string;
       /** Shown once solved. */
@@ -71,8 +72,8 @@ export const topics: Topic[] = [
     path: '/tactics',
     intro:
       'The tactics that win material: forks, pins and skewers, discovered and double checks, ' +
-      'deflections, decoys, removing the guard and the zwischenzug. Each one is a short puzzle: ' +
-      'find the winning line, then read how the tactic works.',
+      'deflections, decoys, overloading, trapped pieces, underpromotion, perpetual check and more. ' +
+      'Each one is a short puzzle: find the line, then read how the tactic works.',
     seoTitle: 'Learn Chess Tactics – Forks, Pins, Skewers and More',
     seoDescription:
       'Learn the chess tactics that win material — forks, pins, skewers, discovered and double ' +
