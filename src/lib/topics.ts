@@ -71,12 +71,12 @@ export const topics: Topic[] = [
     path: '/tactics',
     intro:
       'The tactics that win material: forks, pins and skewers, discovered and double checks, ' +
-      'deflections, decoys and removing the guard. Each one is a short puzzle: find the ' +
-      'winning line, then read how the tactic works.',
+      'deflections, decoys, removing the guard and the zwischenzug. Each one is a short puzzle: ' +
+      'find the winning line, then read how the tactic works.',
     seoTitle: 'Learn Chess Tactics – Forks, Pins, Skewers and More',
     seoDescription:
       'Learn the chess tactics that win material — forks, pins, skewers, discovered and double ' +
-      'checks, deflection, decoy and removing the guard — on an interactive board.',
+      'checks, deflection, decoy and zwischenzug — on an interactive board.',
     practiceTitle: 'Chess Tactics Practice Puzzles – Spot the Winning Tactic',
     practiceIntro:
       'Knowing a tactic is one thing; spotting it in a real position is another. These ' +

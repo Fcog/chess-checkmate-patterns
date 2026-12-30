@@ -14,10 +14,10 @@
     "test:watch": "vitest src supabase/functions/_shared"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.2",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/sitemap": "^3.7.8",
     "@vercel/analytics": "^2.0.1",
-    "astro": "^7.4.4",
+    "astro": "^7.5.3",
     "chess.js": "^1.4.0",
     "chessground": "^9.1.1",
     "react": "^18.3.1",

@@ -11,6 +11,7 @@ export const practiceIds: string[] = [
   'deflection',
   'decoy',
   'removing-the-guard',
+  'zwischenzug',
 ];
 
 /**
@@ -459,5 +460,53 @@ export const exercises: ExerciseData[] = [
     fen: '5rr1/pp5k/2p4p/2P1qn2/1P3R2/P7/R1Q3NP/7K b - - 1 33',
     solution: ['Rxg2', 'Qxg2', 'Qxf4'],
     hint: 'The f4 rook leans on the g2 knight for protection.',
+  },
+  {
+    // Lichess puzzle IXyqT
+    id: 'zwischenzug-1',
+    motifId: 'zwischenzug',
+    fen: '8/p1p1kp2/5R2/2b5/P3b3/1P5P/3P2QP/7K b - - 0 32',
+    solution: ['Bxg2+', 'Kxg2', 'Kxf6'],
+    hint: 'White has just taken on f6, but your e4 bishop is under attack too. Use it first, with check.',
+  },
+  {
+    // Lichess puzzle HheOM
+    id: 'zwischenzug-2',
+    motifId: 'zwischenzug',
+    fen: '8/4p1kp/3p1np1/2pPp1B1/4q3/4Q2P/5PPK/8 w - - 0 32',
+    solution: ['Bxf6+', 'Kxf6', 'Qxe4'],
+    hint: 'If you take the queen at once, the f6 knight takes back. Can you deal with it first?',
+  },
+  {
+    // Lichess puzzle 17z3E
+    id: 'zwischenzug-3',
+    motifId: 'zwischenzug',
+    fen: '4r1k1/pb2R1pp/p2p1p2/3P4/2rB1P2/P5Q1/6PP/2R4K b - - 0 25',
+    solution: ['Rxc1+', 'Bg1', 'Rxe7'],
+    hint: 'White has just taken on e7, but your c4 rook is attacked as well. Move it with a gain of time.',
+  },
+  {
+    // Lichess puzzle 9NZzR
+    id: 'zwischenzug-4',
+    motifId: 'zwischenzug',
+    fen: '6k1/5p1p/3p2p1/2p5/8/1b1P1N1P/r1P1RPP1/6K1 w - - 0 30',
+    solution: ['Re8+', 'Kg7', 'cxb3'],
+    hint: 'Taking on b3 opens the second rank for Black’s rook. Get your own rook out of the way first.',
+  },
+  {
+    // Lichess puzzle QhV3o
+    id: 'zwischenzug-5',
+    motifId: 'zwischenzug',
+    fen: '4r1k1/pp1qbppp/1n3p2/1Q1p4/3P4/2r2N2/PPP2PPP/R4RK1 w - - 0 15',
+    solution: ['Qxd7', 'Nxd7', 'bxc3'],
+    hint: 'An in-between move need not be a check. What happens to your queen if you take on c3 at once?',
+  },
+  {
+    // Lichess puzzle 6lVZR
+    id: 'zwischenzug-6',
+    motifId: 'zwischenzug',
+    fen: '7k/1Rr1q2p/p1Q2pp1/P1N5/2pP4/2P3P1/5P1P/6K1 b - - 0 32',
+    solution: ['Qe1+', 'Kg2', 'Rxc6'],
+    hint: 'Your c7 rook shields your queen from White’s rook. Before it takes on c6, move the queen with check.',
   },
 ];

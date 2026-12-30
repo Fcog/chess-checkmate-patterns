@@ -4,7 +4,7 @@ import type { MotifData } from '../../lib/motifs';
  * Tactical motifs, grouped by how they work. Demos are stored with White to play. Demos
  * marked with a Lichess id come from the Lichess puzzle database (CC0).
  */
-export const groups = ['Double attacks', 'Line tactics', 'Discoveries', 'Removing defenders'];
+export const groups = ['Double attacks', 'Line tactics', 'Discoveries', 'Removing defenders', 'Timing'];
 
 export const motifs: MotifData[] = [
   // ---------- Double attacks ----------
@@ -143,5 +143,24 @@ export const motifs: MotifData[] = [
       'The f8 rook has two guards: the queen and the f6 rook. Trading queens on d6 forces the ' +
       'f6 rook to recapture, and with both guards gone the f3 rook takes on f8 with check.',
     hint: 'Count the guards of the f8 rook, then trade one of them off.',
+  },
+  // ---------- Timing ----------
+  {
+    id: 'zwischenzug',
+    name: 'Zwischenzug',
+    group: 'Timing',
+    intro:
+      'German for “in-between move”, also called an intermezzo. Instead of making the expected ' +
+      'move, such as a recapture, you first play a stronger threat that has to be answered, and ' +
+      'only then carry on.',
+    // Lichess puzzle 4kQe6
+    fen: '4r1k1/p4p1p/1p4p1/8/8/P1q5/1P4PP/4R2K w - - 0 27',
+    solution: ['Rxe8+', 'Kg7', 'bxc3'],
+    idea:
+      'Black has just captured on c3 and expects the pawn to take back. But 1.bxc3 at once ' +
+      'allows 1...Rxe1 mate. The rook takes on e8 first, with check: Black has no time to save ' +
+      'the queen, and the pawn takes it a move later. Before you recapture, look for a check, a ' +
+      'capture or a threat that you can play first.',
+    hint: 'Black has just taken on c3. Before you take back, see what your rook can do with check.',
   },
 ];
