@@ -17,6 +17,18 @@ const byId = (id: string) => {
 };
 
 describe('checkMove', () => {
+  it('plays the piece the player promotes to', () => {
+    const puzzle = byId('underpromotion'); // e8=N+ Kf5 Nxc7
+    expect(checkMove(puzzle, puzzle.fen, [], 'e7', 'e8', 'n')).toMatchObject({
+      kind: 'correct',
+      san: 'e8=N+',
+    });
+    expect(checkMove(puzzle, puzzle.fen, [], 'e7', 'e8', 'q')).toMatchObject({
+      kind: 'wrong',
+      san: 'e8=Q',
+    });
+  });
+
   const epaulette = byId('epaulette'); // 3rkr2/8/1Q6/... — Qe6#
 
   it('accepts the solution move and marks a mate-in-1 as solved', () => {

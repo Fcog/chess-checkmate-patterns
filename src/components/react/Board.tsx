@@ -1,8 +1,27 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Chessground } from 'chessground';
 import type { Api } from 'chessground/api';
 import type { DrawShape } from 'chessground/draw';
 import type { Color, Key } from 'chessground/types';
+
+/** The pieces a pawn can become, by chess.js letter. */
+const PROMOTIONS = [
+  { letter: 'q', role: 'queen' },
+  { letter: 'r', role: 'rook' },
+  { letter: 'b', role: 'bishop' },
+  { letter: 'n', role: 'knight' },
+] as const;
+
+export type Promotion = (typeof PROMOTIONS)[number]['letter'];
+
+declare module 'react' {
+  namespace JSX {
+    interface IntrinsicElements {
+      /** Chessground's element for a piece; its stylesheet draws the image. */
+      piece: { className: string };
+    }
+  }
+}
 
 export type Props = {
   fen: string;
@@ -12,7 +31,8 @@ export type Props = {
   lastMove?: Key[];
   check: boolean;
   viewOnly: boolean;
-  onMove: (from: Key, to: Key) => void;
+  /** `promotion` is set when a pawn reaches the last rank: the piece the player chose. */
+  onMove: (from: Key, to: Key, promotion?: Promotion) => void;
   /** Bump to force a re-sync even when `fen` is unchanged (e.g. reverting a wrong move). */
   syncKey: number;
   /** Show rank and file labels. Read once when the board mounts. */
@@ -29,6 +49,8 @@ export function Board(props: Props) {
   // and so the mount effect can build its config from the current props.
   const latest = useRef(props);
   latest.current = props;
+  /** A pawn move waiting for the player to choose the new piece. */
+  const [pending, setPending] = useState<{ from: Key; to: Key; color: Color } | null>(null);
 
   useEffect(() => {
     if (!el.current) return;
@@ -50,7 +72,16 @@ export function Board(props: Props) {
         showDests: true,
         color: initial.viewOnly ? undefined : initial.turnColor,
         dests: initial.dests,
-        events: { after: (from, to) => latest.current.onMove(from, to) },
+        events: {
+          after: (from, to) => {
+            const piece = api.current?.state.pieces.get(to);
+            if (piece?.role === 'pawn' && (to[1] === '8' || to[1] === '1')) {
+              setPending({ from, to, color: piece.color });
+            } else {
+              latest.current.onMove(from, to);
+            }
+          },
+        },
       },
     });
     return () => {
@@ -59,7 +90,7 @@ export function Board(props: Props) {
     };
   }, []);
 
-  useEffect(() => {
+  const sync = () => {
     api.current?.set({
       fen: props.fen,
       orientation: props.orientation,
@@ -75,6 +106,11 @@ export function Board(props: Props) {
         dests: props.dests,
       },
     });
+  };
+
+  useEffect(() => {
+    setPending(null);
+    sync();
   }, [
     props.fen,
     props.orientation,
@@ -91,5 +127,47 @@ export function Board(props: Props) {
     api.current?.setAutoShapes(props.shapes ?? []);
   }, [props.shapes, props.fen, props.syncKey]);
 
-  return <div className={props.className ? `board ${props.className}` : 'board'} ref={el} />;
+  const choose = (promotion: Promotion) => {
+    if (!pending) return;
+    setPending(null);
+    latest.current.onMove(pending.from, pending.to, promotion);
+  };
+
+  /** Takes the pawn back without playing the move. */
+  const cancel = () => {
+    setPending(null);
+    sync();
+  };
+
+  return (
+    <>
+      <div className={props.className ? `board ${props.className}` : 'board'} ref={el} />
+      {pending && (
+        <div
+          className="promotion"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Choose a piece to promote to"
+          onClick={cancel}
+          onKeyDown={(e) => e.key === 'Escape' && cancel()}
+        >
+          <div className="promotion-choices" onClick={(e) => e.stopPropagation()}>
+            {PROMOTIONS.map(({ letter, role }, i) => (
+              <button
+                key={letter}
+                type="button"
+                className="cg-wrap"
+                aria-label={`Promote to ${role}`}
+                title={role}
+                autoFocus={i === 0}
+                onClick={() => choose(letter)}
+              >
+                <piece className={`${role} ${pending.color}`} />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </>
+  );
 }

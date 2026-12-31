@@ -15,6 +15,7 @@ import {
   type Puzzle,
 } from '../../lib/puzzle';
 import { playBadMove, playGoodMove } from '../../lib/sounds';
+import type { Promotion } from './Board';
 
 /** Stable identity so the board effect does not re-run on every render. */
 const NO_DESTS = new Map<Key, Key[]>();
@@ -110,9 +111,9 @@ export function usePuzzle(initial: Puzzle | undefined, onSolved: (id: string) =>
   }, [showHint, advanceHint]);
 
   const onMove = useCallback(
-    (from: Key, to: Key) => {
+    (from: Key, to: Key, promotion?: Promotion) => {
       if (locked || !puzzle) return;
-      const result = checkMove(puzzle, fen, played, from, to);
+      const result = checkMove(puzzle, fen, played, from, to, promotion);
 
       if (result.kind === 'illegal') {
         setSyncKey((k) => k + 1);

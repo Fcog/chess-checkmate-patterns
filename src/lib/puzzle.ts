@@ -34,12 +34,14 @@ export function checkMove(
   played: string[],
   from: string,
   to: string,
+  /** The piece a pawn becomes; ignored for other moves. */
+  promotion = 'q',
 ): MoveResult {
   const ply = played.length;
   const chess = new Chess(fen);
   let san: string;
   try {
-    san = chess.move({ from, to, promotion: 'q' }).san;
+    san = chess.move({ from, to, promotion }).san;
   } catch {
     return { kind: 'illegal' };
   }
