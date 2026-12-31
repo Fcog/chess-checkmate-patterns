@@ -1,10 +1,10 @@
 import { Chess, type Move, type PieceSymbol } from 'chess.js';
 
 /**
- * A small material-only search, used by the tests to check tactic puzzles. There is no
- * engine in the app, so this is what proves a "win material" line works against every
- * defence, not just the one stored. Fine for puzzle-sized lines (a few plies); far too
- * slow and naive for playing chess.
+ * A small material-only search. The tests use it to prove that a "win material" line works
+ * against every defence, not just the one stored; the app uses its shallowest form to pick
+ * the reply to a wrong move. Fine for puzzle-sized lines (a few plies); far too slow and
+ * naive for playing chess.
  */
 
 const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };

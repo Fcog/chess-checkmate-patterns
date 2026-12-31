@@ -200,6 +200,14 @@ describe('refutation', () => {
     expect(refutation('k7/1Q6/8/8/8/8/8/6K1 b - - 0 1', 'b7')?.san).toBe('Kxb7');
   });
 
+  it('prefers the bigger prize to taking the piece that just moved', () => {
+    // After the wrong Nxd8, Kxb6 wins a rook; Nxd8 would only win back a knight.
+    const fen = '3r4/5N2/1Rn3pp/2k1pp2/4p1P1/7P/5P2/6K1 w - - 0 31';
+    const chess = new Chess(fen);
+    chess.move('Nxd8');
+    expect(refutation(chess.fen(), 'd8')?.san).toBe('Kxb6');
+  });
+
   it('returns null when the defender is stalemated', () => {
     expect(refutation('k7/2Q5/1K6/8/8/8/8/8 b - - 0 1', 'c7')).toBeNull();
   });

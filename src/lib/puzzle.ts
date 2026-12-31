@@ -1,4 +1,5 @@
 import { Chess, type Move, type PieceSymbol } from 'chess.js';
+import { bestMoves } from './material-search';
 import type { Goal } from './topics';
 
 /** Anything the trainer can play through: a motif or a practice exercise. */
@@ -115,14 +116,18 @@ function hasMateInOne(chess: Chess): boolean {
 /**
  * A plausible answer to the player's wrong move, to show on the board. `fen` is the position
  * after the wrong move and `movedTo` the square the player's piece went to. Prefers replies
- * that leave no mate in one, then natural-looking ones: taking the piece that just moved,
- * checks, other captures, king moves. There's no engine, so this illustrates rather than
- * proves the refutation. Returns null when the defender has no legal move (stalemate).
+ * that leave no mate in one, then those that come out best in material once the captures
+ * that follow are played out, then natural-looking ones: taking the piece that just moved,
+ * checks, other captures, king moves. There's no engine and quiet threats are not seen, so
+ * this illustrates rather than proves the refutation. Returns null when the defender has no legal move (stalemate).
  */
 export function refutation(fen: string, movedTo: string): Reply | null {
   const chess = new Chess(fen);
   const replies = chess.moves({ verbose: true });
   if (replies.length === 0) return null;
+
+  // Material comes before looks: taking the piece that just moved may miss a bigger prize.
+  const strongest = new Set(bestMoves(fen, 0));
 
   const score = (move: Move): number => {
     chess.move(move);
@@ -133,7 +138,7 @@ export function refutation(fen: string, movedTo: string): Reply | null {
     else if (move.san.includes('+')) natural = 3;
     else if (move.captured) natural = 2 + PIECE_VALUE[move.captured] / 10;
     else if (move.piece === 'k') natural = 1;
-    return (allowsMate ? 0 : 10) + natural;
+    return (allowsMate ? 0 : 100) + (strongest.has(move.san) ? 10 : 0) + natural;
   };
 
   // Highest score wins; ties keep chess.js move order, so the choice is deterministic.

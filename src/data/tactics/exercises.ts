@@ -430,6 +430,13 @@ export const exercises: ExerciseData[] = [
     hint: 'Lure White’s king onto g3, where it no longer guards the e3 rook.',
   },
   {
+    id: 'decoy-6',
+    motifId: 'decoy',
+    fen: '8/8/4k3/7N/1P6/4q3/R7/7K w - - 0 1',
+    solution: ['Re2', 'Qxe2', 'Nf4+', 'Kf7', 'Nxe2'],
+    hint: 'Pin the queen with your rook. Where would your knight like it to be?',
+  },
+  {
     // Lichess puzzle snt9V
     id: 'removing-the-guard-1',
     motifId: 'removing-the-guard',
